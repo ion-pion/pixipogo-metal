@@ -6,6 +6,23 @@ Pixipogo is a small operating system with a fairy-court theme. Its programs carr
 
 The whole Metal track was written and built on a Samsung Galaxy A15 phone. That includes the compiler back-end, the start-up code, the drivers and the tool that writes the stick. It was tested first in QEMU on the phone and then on a real 2016 laptop.
 
+## Try it
+
+You don't need the phone or Panou Pixipogo to run it. Any PC with UEFI can boot the ready-made stick image.
+
+1. Download `Pixipogo-Metal-20-img.zip` from this repository and unzip it. You get `Pixipogo-Metal-20.img` (128 MB).
+2. Write the `.img` to a USB stick with [balenaEtcher](https://etcher.balena.io/) (Windows, macOS, Linux) or [Rufus](https://rufus.ie/) (Windows; choose DD mode if it asks). Everything on the stick is erased.
+3. Plug the stick into the PC, open the UEFI boot menu (often F12, F8, Esc or F9 at power-on) and choose the USB stick. Secure Boot must be off.
+4. The Limine menu appears. The first entry starts Pixipogo; the others are hardware tests (keyboard, network, sound, PCI inventory).
+
+To try it without a stick, in QEMU with OVMF:
+
+```
+qemu-system-x86_64 -machine q35 -m 2G -bios OVMF.fd -drive format=raw,file=Pixipogo-Metal-20.img
+```
+
+The stick uses an MBR partition table with one FAT32 partition, so Pixipogo can also save its files to it (in the `PIXIPOGO/` folder). The clock shows UTC for now.
+
 ## What works on real hardware
 
 Test machine: ASUS X540YA-XX146D (2016), booting from a Netac USB stick.
@@ -39,6 +56,7 @@ The development path ran stage by stage, each tested in QEMU on the phone: a tex
 
 ## Contents of this archive
 
+- `Pixipogo-Metal-20-img.zip`: the stick image for anyone (see Try it above)
 - `Pixipogo-Metal-20.pxp`: a ready-to-write version (Limine UEFI loader, boot menu and kernels), the file Panou Pixipogo writes to a stick
 - `src/`: the bare-metal track
   - `OLLX1`–`OLLX10.Mod`: the compiler versions targeting x86_64, one per stage
